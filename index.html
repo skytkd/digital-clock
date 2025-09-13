@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>24-Hour Digital Clock</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      #time {
+        font-size: 24vw; /* Adjust the time size with this */
+      }
+      #date {
+        font-size: 9vw; /* Adjust the date size with this */
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="time"></div>
+    <div id="date"></div>
+
+    <script>
+      function updateTime() {
+        const now = new Date();
+
+        setTimeout(updateTime, 1000 - now.getMilliseconds());
+        
+        const hours = String(padNumber(now.getHours()));
+        const minutes = String(padNumber(now.getMinutes()));
+        const seconds = String(padNumber(now.getSeconds()));
+        const timeString = `${hours}:${minutes}:${seconds}`;
+
+        document.getElementById("time").textContent = timeString;
+        
+        const weekday = now.getDay();
+        const date = now.getDate();
+        const month = now.getMonth() + 1;
+        const year = now.getFullYear();
+        
+        const weekdayText = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ];
+        
+        document.getElementById("date").textContent = weekdayText[weekday] + ", " + month + "-" + date + "-" + year;
+      }
+
+      function padNumber(number) {
+        if (number < 10) {
+          number = "0" + number;
+        }
+        return number;
+      }
+
+      updateTime();
+    </script>
+  </body>
+</html>
